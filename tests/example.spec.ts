@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 
 test.skip('has title', async ({ page }) => {
 	await page.goto('https://playwright.dev/');
@@ -25,4 +25,13 @@ test('Third test', async ({ page }) => {
 	console.log(`Page title : ${pageTitle}`);
 	const pageURL: string = page.url();
 	console.log(`Page URL : ${pageURL}`);
+});
+
+test.only('Fourth Test', async ({ browser }) => {
+	// How to  new browser page
+	// Use case : By using this `browser` object, we will create multiple instances of the same browser, which are independent of each other
+	const newPage: Page = await browser.newPage();
+	await newPage.goto('https://google.com');
+	const newPageTitle: string = await newPage.title();
+	console.log(`New page title : ${newPageTitle}`);
 });
