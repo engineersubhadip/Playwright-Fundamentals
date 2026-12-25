@@ -18,7 +18,7 @@ test('Second Test', async ({ browser }) => {
 });
 
 test.only('Third Test', async () => {
-	// I am not destructuring any object
+	// I am not destructuring any properties
 	const browser: Browser = await chromium.launch({
 		channel: 'chrome',
 		headless: false,
