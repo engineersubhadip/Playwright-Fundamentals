@@ -20,7 +20,7 @@ import { Browser, chromium, firefox, Page, webkit } from 'playwright';
 	// Firefox launch : Nightly Build browser [Custom Firefox]
 	const browser: Browser = await firefox.launch({ headless: false });
 	*/
-	// Safari Launch : webkit build [Custom Safari]
+	// Safari Launch : webkit browser [Custom Safari]
 	const browser: Browser = await webkit.launch({ headless: false });
 	const page: Page = await browser.newPage();
 	await page.goto('https://google.com');
