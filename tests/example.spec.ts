@@ -26,5 +26,5 @@ test.only('Third Test', async () => {
 	const page: Page = await browser.newPage(); // create new page
 	await page.goto('https://google.com'); // Hit the url
 	const page3title: string = await page.title(); // Capture page title
-	// console.log(`Page 3 title : ${page3title}`);
+	console.log(`Page 3 title : ${page3title}`);
 });
