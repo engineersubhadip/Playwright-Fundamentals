@@ -17,7 +17,7 @@ test('Second Test', async ({ browser }) => {
 	console.log(`New page title : ${newPageTitle}`);
 });
 
-test.only('Third Test', async () => {
+test('Third Test', async () => {
 	// I am not destructuring any properties
 	const browser: Browser = await chromium.launch({
 		channel: 'chrome',
