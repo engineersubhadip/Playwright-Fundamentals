@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "ts": "tsx"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/engineersubhadip/Playwright-Fundamentals.git"
@@ -18,6 +20,7 @@
   "homepage": "https://github.com/engineersubhadip/Playwright-Fundamentals#readme",
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16"
   }
 }
