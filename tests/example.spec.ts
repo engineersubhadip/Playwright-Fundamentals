@@ -22,9 +22,9 @@ test.only('Third Test', async () => {
 	const browser: Browser = await chromium.launch({
 		channel: 'chrome',
 		headless: false,
-	});
-	const page: Page = await browser.newPage();
-	await page.goto('https://google.com');
-	const page3title: string = await page.title();
-	console.log(`Page 3 title : ${page3title}`);
+	}); // Open Browser
+	const page: Page = await browser.newPage(); // create new page
+	await page.goto('https://google.com'); // Hit the url
+	const page3title: string = await page.title(); // Capture page title
+	// console.log(`Page 3 title : ${page3title}`);
 });
