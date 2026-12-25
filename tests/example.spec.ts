@@ -1,6 +1,6 @@
 import { test, expect, Page, chromium, Browser } from '@playwright/test';
 
-test('First test', async ({ page }) => {
+test.only('First test', async ({ page }) => {
 	await page.goto('https:google.com');
 	const pageTitle: string = await page.title();
 	console.log(`Page title : ${pageTitle}`);
