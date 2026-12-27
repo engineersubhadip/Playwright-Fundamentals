@@ -1,0 +1,45 @@
+{
+  "cookies": [
+    {
+      "name": "hcdn",
+      "value": "AQEAdZVFgYzJQtNvqLnMrXuMuYDoWen1RDN5wdpzz9VJWIcMHTFrAAAAAAALAQCWAFvLnpgtKVYz84LK7TfIAAAAw68zBpBg85LSyEnHrGe5yA",
+      "domain": "naveenautomationlabs.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "OCSESSID",
+      "value": "3f90a02f54d56a144de90d117c",
+      "domain": "naveenautomationlabs.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "language",
+      "value": "en-gb",
+      "domain": ".naveenautomationlabs.com",
+      "path": "/",
+      "expires": 1800972812.621405,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "currency",
+      "value": "USD",
+      "domain": ".naveenautomationlabs.com",
+      "path": "/",
+      "expires": 1800972812.621487,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
