@@ -41,3 +41,12 @@ test('Heading based locator', async ({ page }) => {
 	console.log('Page Header : ' + pageheader);
 	await page.pause();
 });
+
+test('Radio button and checkbox locator', async ({ page }) => {
+	await page.goto(
+		'https://naveenautomationlabs.com/opencart/index.php?route=account/register',
+	);
+	await page.pause();
+	await page.getByRole('radio', { name: 'Yes' }).click();
+	await page.pause();
+});
