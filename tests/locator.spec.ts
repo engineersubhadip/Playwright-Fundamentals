@@ -48,3 +48,15 @@ test('Login page test', async ({ page }) => {
 	await page.getByRole('link', { name: 'Forgotten Password' }).nth(0).click();
 	await page.pause();
 });
+
+test('Heading based locator', async ({ page }) => {
+	await page.goto(
+		'https://naveenautomationlabs.com/opencart/index.php?route=account/register',
+	);
+	await page.pause();
+	const pageheader: string | null = await page
+		.getByRole('heading', { name: 'Register Account' })
+		.textContent();
+	console.log('Page Header : ' + pageheader);
+	await page.pause();
+});
