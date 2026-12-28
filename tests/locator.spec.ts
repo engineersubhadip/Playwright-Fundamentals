@@ -75,3 +75,16 @@ test('text area based', async ({ page }) => {
 		.getByRole('textbox', { name: '* Textarea' })
 		.fill('My first apple product');
 });
+
+test('Calendar', async ({ page }) => {
+	await page.goto(
+		'https://naveenautomationlabs.com/opencart/index.php?route=product/product&product_id=42',
+	);
+	await page.pause();
+	const currentDate: string | null = await page
+		.getByRole('textbox', { name: '* Date', exact: true })
+		.getAttribute('value'); // .getAttribute('value') : We are capturing the attribute value of the HTML element
+	await page.pause();
+	console.log(`Current Date : ${currentDate}`);
+	await page.pause();
+});
