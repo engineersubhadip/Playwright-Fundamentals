@@ -13,4 +13,6 @@ test('Back and Forward button simulation', async ({ page }) => {
 	await page.goBack();
 	await page.waitForTimeout(5000);
 	await page.goForward();
+	// Refresh the page
+	await page.reload();
 });
