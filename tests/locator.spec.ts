@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
 
-test('Registration page test', async ({ page }) => {
+test('Input box and button locator', async ({ page }) => {
 	await page.goto(
 		'https://naveenautomationlabs.com/opencart/index.php?route=account/register',
 	);
@@ -15,25 +15,6 @@ test('Registration page test', async ({ page }) => {
 	await page.pause();
 	await page.getByRole('textbox', { name: 'Telephone' }).fill('222222222');
 	await page.pause();
-	/*
-	await page.getByRole('textbox', { name: 'Password' }).fill('test123');
-	await page.pause();
-	await page
-		.getByRole('textbox', { name: 'Password Confirm' })
-		.fill('test123');
-	await page.pause();
-	// .getByRole() : On radio button
-	await page.getByRole('radio', { name: 'Yes' }).click();
-	await page.pause();
-	// getByRole() : On checkbox
-	await page
-		.getByRole('checkbox', {
-			name: 'I have read and agree to the Privacy Policy',
-		})
-		.check();
-	await page.pause();
-   */
-	// getByRole() : On button
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await page.pause();
 });
@@ -55,7 +36,7 @@ test('Heading based locator', async ({ page }) => {
 	);
 	await page.pause();
 	const pageheader: string | null = await page
-		.getByRole('heading', { name: 'Register Account' })
+		.getByRole('heading', { name: 'Register Account', level: 1 }) // level 1 means <h1>
 		.textContent();
 	console.log('Page Header : ' + pageheader);
 	await page.pause();
