@@ -49,4 +49,29 @@ test('Radio button and checkbox locator', async ({ page }) => {
 	await page.pause();
 	await page.getByRole('radio', { name: 'Yes' }).click();
 	await page.pause();
+	await page.getByRole('checkbox').click();
+	await page.pause();
+	await page.getByRole('radio').last().click();
+	await page.pause();
+});
+
+test('Link Based cases', async ({ page }) => {
+	await page.goto(
+		'https://naveenautomationlabs.com/opencart/index.php?route=account/register',
+	);
+	await page.pause();
+	await page
+		.getByRole('link', { name: 'Forgotten Password', exact: true })
+		.click();
+	await page.pause();
+});
+
+test('text area based', async ({ page }) => {
+	await page.goto(
+		'https://naveenautomationlabs.com/opencart/index.php?route=product/product&product_id=42',
+	);
+
+	await page
+		.getByRole('textbox', { name: '* Textarea' })
+		.fill('My first apple product');
 });
