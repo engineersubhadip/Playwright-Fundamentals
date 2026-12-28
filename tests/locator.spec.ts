@@ -70,10 +70,11 @@ test('text area based', async ({ page }) => {
 	await page.goto(
 		'https://naveenautomationlabs.com/opencart/index.php?route=product/product&product_id=42',
 	);
-
+	await page.pause();
 	await page
 		.getByRole('textbox', { name: '* Textarea' })
-		.fill('My first apple product');
+		.fill('64 Marathali\nNear Petrol Pump\nBangalore');
+	await page.pause();
 });
 
 test('Calendar', async ({ page }) => {
