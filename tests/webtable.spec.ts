@@ -40,3 +40,18 @@ test('Capture the age of Ashton Cox', async ({ page }) => {
 	const userage: string = await page.locator('#table02 > tbody > tr').filter({ hasText: 'Ashton Cox' }).locator('td').nth(3).innerText();
 	console.log('Age of Ashton Cox : ', userage);
 });
+
+test('Capture full data of Ashton Cox', async ({ page }) => {
+	await page.goto('https://qavbox.github.io/demo/webtable/');
+	const userrow: Locator = page.locator('#table02 > tbody > tr').filter({ hasText: 'Ashton Cox' });
+	type userdetailstype = { name: string; position: string; office: string; age: string; startdata: string; salary: string };
+	const ashtoncox: userdetailstype = {
+		name: await userrow.locator('td').first().innerText(),
+		position: await userrow.locator('td').nth(1).innerText(),
+		office: await userrow.locator('td').nth(2).innerText(),
+		age: await userrow.locator('td').nth(3).innerText(),
+		startdata: await userrow.locator('td').nth(4).innerText(),
+		salary: await userrow.locator('td').last().innerText(),
+	};
+	console.log(ashtoncox);
+});
