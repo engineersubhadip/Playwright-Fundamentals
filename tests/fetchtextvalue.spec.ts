@@ -28,6 +28,18 @@ test('Capturing specific attribute value', async ({ page }) => {
 	console.log(`Id Attr Value : ${idattr}`);
 });
 
+test('Capturing specific attribute value : Capture URL value for Forgotten Password', async ({
+	page,
+}) => {
+	await page.goto(
+		'https://naveenautomationlabs.com/opencart/index.php?route=account/register',
+	);
+	const forgotpasswordlink: string | null = await page
+		.getByRole('link', { name: 'Forgotten Password', exact: true })
+		.getAttribute('href');
+	console.log(`Forgot Password link : ${forgotpasswordlink}`);
+});
+
 test('Capture inner text value', async ({ page }) => {
 	await page.goto(
 		'https://naveenautomationlabs.com/opencart/index.php?route=account/register',
