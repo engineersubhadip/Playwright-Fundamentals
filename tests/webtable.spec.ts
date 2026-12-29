@@ -1,59 +1,29 @@
 import { test, Locator } from '@playwright/test';
 
-test('Capture functional test data and issue tracker for selenium : Approach 1', async ({
-	page,
-}) => {
+test('Capture functional test data and issue tracker for selenium : Approach 1', async ({ page }) => {
 	await page.goto('https://qavbox.github.io/demo/webtable/');
 	// Capture row number where Selenium is located
-	const targettablerows: Locator[] = await page
-		.locator('#table01 > tbody > tr')
-		.all();
+	const targettablerows: Locator[] = await page.locator('#table01 > tbody > tr').all();
 
 	for (let i = 0; i < targettablerows.length; i++) {
 		const currRow: Locator = targettablerows[i];
 		const targetRow: Locator = currRow.locator('a[href]');
 		if ((await targetRow.count()) > 0) {
 			// We are checking if child is indeed present inside parent or not
-			const functiontestdata: string = await currRow
-				.locator('td')
-				.nth(1)
-				.innerText();
-			const issuetracker: string = await currRow
-				.locator('td')
-				.nth(3)
-				.innerText();
-			console.log(
-				'Target functional test data : ',
-				functiontestdata,
-				' || Issue tracker : ',
-				issuetracker,
-			);
+			const functiontestdata: string = await currRow.locator('td').nth(1).innerText();
+			const issuetracker: string = await currRow.locator('td').nth(3).innerText();
+			console.log('Target functional test data : ', functiontestdata, ' || Issue tracker : ', issuetracker);
 		}
 	}
 });
 
-test('Capture functional test data and issue tracker for selenium : Optimized Approach', async ({
-	page,
-}) => {
+test('Capture functional test data and issue tracker for selenium : Optimized Approach', async ({ page }) => {
 	await page.goto('https://qavbox.github.io/demo/webtable/');
 	// Capture row number where Selenium is located
-	const targetrow: Locator = page
-		.locator('#table01 > tbody > tr')
-		.filter({ hasText: 'Selenium' }); // I am filtering only that row, where it has Selenium
+	const targetrow: Locator = page.locator('#table01 > tbody > tr').filter({ hasText: 'Selenium' }); // I am filtering only that row, where it has Selenium
 	// Capture functional test data
-	const functionaltestdata: string | null = await targetrow
-		.locator('td')
-		.nth(1)
-		.textContent();
+	const functionaltestdata: string | null = await targetrow.locator('td').nth(1).textContent();
 	// Capture bug tracker data
-	const bugtrackerdata: string | null = await targetrow
-		.locator('td')
-		.nth(3)
-		.textContent();
-	console.log(
-		'Functional test data : ',
-		functionaltestdata,
-		' || Bug tracker data : ',
-		bugtrackerdata,
-	);
+	const bugtrackerdata: string | null = await targetrow.locator('td').nth(3).textContent();
+	console.log('Functional test data : ', functionaltestdata, ' || Bug tracker data : ', bugtrackerdata);
 });
