@@ -31,3 +31,29 @@ test('Capture functional test data and issue tracker for selenium : Approach 1',
 		}
 	}
 });
+
+test('Capture functional test data and issue tracker for selenium : Optimized Approach', async ({
+	page,
+}) => {
+	await page.goto('https://qavbox.github.io/demo/webtable/');
+	// Capture row number where Selenium is located
+	const targetrow: Locator = page
+		.locator('#table01 > tbody > tr')
+		.filter({ hasText: 'Selenium' }); // I am filtering only that row, where it has Selenium
+	// Capture functional test data
+	const functionaltestdata: string | null = await targetrow
+		.locator('td')
+		.nth(1)
+		.textContent();
+	// Capture bug tracker data
+	const bugtrackerdata: string | null = await targetrow
+		.locator('td')
+		.nth(3)
+		.textContent();
+	console.log(
+		'Functional test data : ',
+		functionaltestdata,
+		' || Bug tracker data : ',
+		bugtrackerdata,
+	);
+});
