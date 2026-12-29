@@ -25,6 +25,16 @@ test('Count total number of cols in a table', async ({ page }) => {
 	console.log('Total number of cols : ', colcount);
 });
 
+test('Click on all the checkboxes', async ({ page }) => {
+	await page.goto('https://naveenautomationlabs.com/opencart/ui/webtable.html');
+	const checkboxlocators: Locator[] = await page.locator('.table-container #resultTable tbody > tr td').getByRole('checkbox').all();
+
+	for (let currEle of checkboxlocators) {
+		await currEle.click();
+		await page.waitForTimeout(500);
+	}
+});
+
 test('Capture functional test data and issue tracker for selenium : Approach 1', async ({ page }) => {
 	await page.goto('https://qavbox.github.io/demo/webtable/');
 	// Capture row number where Selenium is located
