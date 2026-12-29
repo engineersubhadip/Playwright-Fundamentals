@@ -1,5 +1,17 @@
 import { test, Locator } from '@playwright/test';
 
+test('Count total number of rows in a table', async ({ page }) => {
+	await page.goto('https://qavbox.github.io/demo/webtable/');
+	const rowcount: number = await page.locator('#table02 tr').count();
+	console.log('Total number of rows : ', rowcount);
+});
+
+test('Count total number of cols in a table', async ({ page }) => {
+	await page.goto('https://qavbox.github.io/demo/webtable/');
+	const colcount: number = await page.locator('#table02 thead th').count();
+	console.log('Total number of cols : ', colcount);
+});
+
 test('Capture functional test data and issue tracker for selenium : Approach 1', async ({ page }) => {
 	await page.goto('https://qavbox.github.io/demo/webtable/');
 	// Capture row number where Selenium is located
