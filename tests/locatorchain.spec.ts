@@ -12,11 +12,18 @@ test('Locator Chaining : Introduction', async ({ page }) => {
 		.locator('#input-firstname')
 		.highlight();
 	await page.waitForTimeout(5000);
-	//   Parent to child cascade : Approach 2
+	//   Parent to child cascade : Approach 2 [using getByRole()]
 	await page
 		.locator('#content')
 		.locator('form')
 		.getByRole('textbox', { name: '* First Name', exact: true })
+		.highlight();
+	await page.waitForTimeout(5000);
+	//   Parent to child cascade : Approach 3 [using getByPlaceholder()]
+	await page
+		.locator('#content')
+		.locator('form')
+		.getByPlaceholder('First Name', { exact: true })
 		.highlight();
 
 	await page.waitForTimeout(6000);
