@@ -60,3 +60,15 @@ test('Iterate and capture the link for Forgotten Password: and click on it', asy
 		}
 	}
 });
+
+test('Iterate and capture the link for Forgotten Password: and click on it Using filter', async ({
+	page,
+}) => {
+	await page.goto(
+		'https://naveenautomationlabs.com/opencart/index.php?route=account/register',
+	);
+	const linkLocator: Locator = page
+		.locator('a')
+		// .filter({ hasText: 'Forgotten Password' });
+		.filter({ has: page.locator('[href*="account/forgot"]') });
+});
