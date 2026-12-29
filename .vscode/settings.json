@@ -2,7 +2,7 @@
 	"code-runner.executorMap": {
 		"typescript": "npx tsx"
 	},
-	"prettier.printWidth": 120,
+	"prettier.printWidth": 350,
 	"[typescript]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	}

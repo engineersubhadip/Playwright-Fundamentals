@@ -27,3 +27,10 @@ test('Capture functional test data and issue tracker for selenium : Optimized Ap
 	const bugtrackerdata: string | null = await targetrow.locator('td').nth(3).textContent();
 	console.log('Functional test data : ', functionaltestdata, ' || Bug tracker data : ', bugtrackerdata);
 });
+
+test('Click on the Delete button corresponding to Selenium', async ({ page }) => {
+	await page.goto('https://qavbox.github.io/demo/webtable/');
+	// Capture row number where Selenium is located
+	await page.locator('#table01 > tbody > tr').filter({ hasText: 'Selenium' }).getByRole('button', { name: 'Delete' }).click();
+	await page.waitForTimeout(5000);
+});
