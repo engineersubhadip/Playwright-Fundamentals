@@ -1,4 +1,17 @@
-import { test, Locator } from '@playwright/test';
+import { test, Locator, Page } from '@playwright/test';
+
+// Search via user-name
+async function capturealltheuserdetails(page: Page, username: string): Promise<{ username: string; designation: string; employeename: string; status: string }> {
+	const targetrow: Locator = page.locator('.table-container #resultTable tbody > tr').filter({ hasText: username });
+	type userdetails = { username: string; designation: string; employeename: string; status: string };
+	const userinfo: userdetails = {
+		username: await targetrow.locator('td').nth(1).innerText(),
+		designation: await targetrow.locator('td').nth(2).innerText(),
+		employeename: await targetrow.locator('td').nth(3).innerText(),
+		status: await targetrow.locator('td').nth(4).innerText(),
+	};
+	return userinfo;
+}
 
 test('Count total number of rows in a table', async ({ page }) => {
 	await page.goto('https://qavbox.github.io/demo/webtable/');
@@ -66,4 +79,10 @@ test('Capture full data of Ashton Cox', async ({ page }) => {
 		salary: await userrow.locator('td').last().innerText(),
 	};
 	console.log(ashtoncox);
+});
+
+test('Capture all the details of Amanda Clark', async ({ page }) => {
+	await page.goto('https://naveenautomationlabs.com/opencart/ui/webtable.html');
+	const userinfo = await capturealltheuserdetails(page, 'Amanda.Clark');
+	console.log('Target Captured : ', userinfo);
 });
