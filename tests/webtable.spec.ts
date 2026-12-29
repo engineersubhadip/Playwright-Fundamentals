@@ -34,3 +34,9 @@ test('Click on the Delete button corresponding to Selenium', async ({ page }) =>
 	await page.locator('#table01 > tbody > tr').filter({ hasText: 'Selenium' }).getByRole('button', { name: 'Delete' }).click();
 	await page.waitForTimeout(5000);
 });
+
+test('Capture the age of Ashton Cox', async ({ page }) => {
+	await page.goto('https://qavbox.github.io/demo/webtable/');
+	const userage: string = await page.locator('#table02 > tbody > tr').filter({ hasText: 'Ashton Cox' }).locator('td').nth(3).innerText();
+	console.log('Age of Ashton Cox : ', userage);
+});
