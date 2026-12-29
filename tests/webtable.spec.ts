@@ -81,8 +81,9 @@ test('Capture full data of Ashton Cox', async ({ page }) => {
 	console.log(ashtoncox);
 });
 
-test('Capture all the details of Amanda Clark', async ({ page }) => {
+test('Capture all the details of Amanda Clark and Ashley Rodriguez', async ({ page }) => {
 	await page.goto('https://naveenautomationlabs.com/opencart/ui/webtable.html');
-	const userinfo = await capturealltheuserdetails(page, 'Amanda.Clark');
-	console.log('Target Captured : ', userinfo);
+	const amandaclark = await capturealltheuserdetails(page, 'Amanda.Clark');
+	const ashleyrodriguez = await capturealltheuserdetails(page, 'Ashley.Rodriguez');
+	console.log('Amanda Clark : ', amandaclark, ' || Ashley Rodriguez : ', ashleyrodriguez);
 });
