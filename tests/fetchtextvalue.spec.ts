@@ -27,3 +27,13 @@ test('Capturing specific attribute value', async ({ page }) => {
 		.getAttribute('id');
 	console.log(`Id Attr Value : ${idattr}`);
 });
+
+test('Capture inner text value', async ({ page }) => {
+	await page.goto(
+		'https://naveenautomationlabs.com/opencart/index.php?route=account/register',
+	);
+	const headerText: string = await page
+		.getByRole('heading', { name: 'Register Account', level: 1 })
+		.innerText();
+	console.log(`Header text : ${headerText}`);
+});
