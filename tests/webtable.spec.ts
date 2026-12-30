@@ -97,3 +97,16 @@ test('Capture all the details of Amanda Clark and Ashley Rodriguez', async ({ pa
 	const ashleyrodriguez = await capturealltheuserdetails(page, 'Ashley.Rodriguez');
 	console.log('Amanda Clark : ', amandaclark, ' || Ashley Rodriguez : ', ashleyrodriguez);
 });
+
+test('Edit Ana Silva country from Brazil to Peru', async ({ page }) => {
+	await page.goto('https://testing.qaautomationlabs.com/web-table.php');
+	const targetrow: Locator = page.locator('[data-testid="webtable-table"] > tbody > tr').filter({ hasText: 'Ana Silva' });
+	await targetrow.locator('td [title="Edit"]').click();
+	await page.waitForTimeout(2000);
+	await page.getByRole('textbox', { name: 'Edit Country' }).clear();
+	await page.waitForTimeout(2000);
+	await page.getByRole('textbox', { name: 'Edit Country' }).pressSequentially('Peru', { delay: 500 });
+	await page.waitForTimeout(2000);
+	await page.locator('td [title="Save"]').click();
+	await page.waitForTimeout(2000);
+});
