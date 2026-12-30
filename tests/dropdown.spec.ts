@@ -42,3 +42,11 @@ test('Fill up the form consisting of all element types', async ({ page }) => {
 	await page.locator('#city').selectOption({ value: 'Agra' });
 	await page.waitForTimeout(2000);
 });
+
+test('Non-Select based drop-down', async ({ page }) => {
+	await page.goto('https://seleniumpractise.blogspot.com/2016/08/bootstrap-dropdown-example-for-selenium.html');
+	// Step 1 : Click on the drop-down, to display the list
+	await page.locator('#menu1').click();
+	// Step 2 : Choose common locator, and filter via the target element
+	await page.locator('li[role="presentation"]').filter({ hasText: 'JavaScript' }).click();
+});
