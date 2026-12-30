@@ -51,8 +51,17 @@ test('Non-Select based drop-down', async ({ page }) => {
 	await page.locator('li[role="presentation"]').filter({ hasText: 'JavaScript' }).click();
 });
 
-test('Auto-suggest drop-down', async ({ page }) => {
+test('Auto-suggest drop-down : Google', async ({ page }) => {
 	await page.goto('https://www.google.com/');
 	await page.locator('textarea[aria-label="Search"]').pressSequentially('Premier League', { delay: 100 });
 	await page.locator('ul[role="listbox"] > li').filter({ hasText: 'premier league standings' }).highlight();
+});
+
+test('Auto-suggest drop-down : Amazon', async ({ page }) => {
+	await page.goto(
+		'https://www.amazon.in/?&tag=googhydrabk1-21&ref=pd_sl_3lda0bxyzj_e&adgrpid=155259813513&hvpone=&hvptwo=&hvadid=831286012496&hvpos=&hvnetw=g&hvrand=18218119009202134114&hvqmt=e&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9061811&hvtargid=kwd-365295376496&hvcampaign=20577402623&hydadcr=5620_2525673&mcid=b46e5d84c295346a88876541ccba1d64&hvocijid=18218119009202134114--&hvexpln=nav&gad_source=1',
+	);
+	await page.getByPlaceholder('Search Amazon.in', { exact: true }).pressSequentially('hairpin', { delay: 150 });
+	await page.locator('.left-pane-results-container > div').filter({ hasText: 'hairpins for women' }).click();
+	await page.waitForTimeout(5000);
 });
