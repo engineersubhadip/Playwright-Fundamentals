@@ -110,3 +110,10 @@ test('Edit Ana Silva country from Brazil to Peru', async ({ page }) => {
 	await page.locator('td [title="Save"]').click();
 	await page.waitForTimeout(2000);
 });
+
+test('Capture all the employees who are Office Managers', async ({ page }) => {
+	await page.goto('https://qavbox.github.io/demo/webtable/');
+	const officemanagerdetails: string[] = await page.locator('#cont > #table02 > tbody > tr').filter({ hasText: 'Office Manager' }).allInnerTexts();
+	console.log('Count : ', officemanagerdetails.length);
+	console.log('Details : ', officemanagerdetails);
+});
