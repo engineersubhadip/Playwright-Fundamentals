@@ -50,3 +50,9 @@ test('Non-Select based drop-down', async ({ page }) => {
 	// Step 2 : Choose common locator, and filter via the target element
 	await page.locator('li[role="presentation"]').filter({ hasText: 'JavaScript' }).click();
 });
+
+test('Auto-suggest drop-down', async ({ page }) => {
+	await page.goto('https://www.google.com/');
+	await page.locator('textarea[aria-label="Search"]').pressSequentially('Premier League', { delay: 100 });
+	await page.locator('ul[role="listbox"] > li').filter({ hasText: 'premier league standings' }).highlight();
+});
