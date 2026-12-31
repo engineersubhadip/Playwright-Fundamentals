@@ -1,4 +1,4 @@
-import { test, Page, BrowserContext } from '@playwright/test';
+import { test, Page, BrowserContext, Locator } from '@playwright/test';
 
 test('Multi tab [2] : Intro', async ({ browser }) => {
 	const context: BrowserContext = await browser.newContext();
@@ -25,4 +25,28 @@ test('Multi tab [2] : Intro', async ({ browser }) => {
 	console.log('Page 1 title ', await page1.title());
 
 	await page1.waitForTimeout(5000);
+});
+
+test('Multi tab [n]', async ({ browser }) => {
+	const context: BrowserContext = await browser.newContext();
+	const parentPage: Page = await context.newPage();
+	await parentPage.goto('https://orangehrm.com/');
+	// We need to iterate on all the links in the footer
+	// Go to each page, and print its title
+	const linkslocator: Locator[] = await parentPage.locator('.footer-main-section > .container > .row > div:nth-child(2) > .row > div a').all();
+	console.log('Parent page title in the very beginning : ', await parentPage.title());
+	await parentPage.waitForTimeout(5000);
+	for (let currentLink of linkslocator) {
+		const [childPage] = await Promise.all([context.waitForEvent('page'), currentLink.click()]);
+		const totalpagesopened: number = context.pages().length;
+		console.log('Currently we have : ', totalpagesopened, ' pages opened');
+		// await childPage.waitForLoadState(); // wait until the child page is completely loaded in the browser context
+		await childPage.bringToFront(); // Bring the focus to child page from parent page
+		const childpagetitle: string = await childPage.title();
+		console.log('Child Page title : ', childpagetitle);
+		await childPage.close();
+		await parentPage.bringToFront();
+	}
+	console.log('Parent page title in the very end : ', await parentPage.title());
+	await parentPage.waitForTimeout(5000);
 });
