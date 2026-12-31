@@ -1,0 +1,28 @@
+import { test, Page, BrowserContext } from '@playwright/test';
+
+test('Multi tab [2] : Intro', async ({ browser }) => {
+	const context: BrowserContext = await browser.newContext();
+	const page1: Page = await context.newPage();
+	await page1.goto('https://orangehrm.com/');
+	console.log('Page 1 title ', await page1.title());
+	/*
+   1. Whenever we open a new tab / page in browser, a "page" event gets triggered in the browser context
+   2. We need to register a listener in the browser context, which will wait for the "page" event to get trigger
+   3. Once that happens, we will be able to capture the new Page
+   */
+	const [page2] = await Promise.all([context.waitForEvent('page'), page1.getByRole('link', { name: 'About Us' }).click()]);
+	// Check how many pages are currently opened in the context
+	const totalpagesopened: number = context.pages().length;
+	console.log('We have currenly : ' + totalpagesopened + ' opened');
+	// Make sure, page 2 is loaded entirely [i.e. all the resources, network calls, css, images etc.]
+	await page2.waitForLoadState();
+	// Currently PW, focus is on page1, we need to switch its focus to page2
+	await page2.bringToFront();
+	console.log('Page 2 title ', await page2.title());
+	await page2.close();
+	// Currently PW, focus is on page2, we need to switch its focus to page1
+	await page1.bringToFront();
+	console.log('Page 1 title ', await page1.title());
+
+	await page1.waitForTimeout(5000);
+});
