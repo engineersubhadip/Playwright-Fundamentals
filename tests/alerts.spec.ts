@@ -32,6 +32,7 @@ test('How to make sure the listeners gets closed to free up resources', async ({
 	page.once('dialog', async (popup) => {
 		if (popup.type() === 'alert') {
 			// For alert based pop-up
+			console.log(popup.message()); // To print pop-up message
 			await popup.accept();
 		} else if (popup.type() === 'confirm') {
 			await popup.dismiss();
@@ -42,8 +43,10 @@ test('How to make sure the listeners gets closed to free up resources', async ({
 		}
 	});
 	await page.goto('https://the-internet.herokuapp.com/javascript_alerts');
-	await page.getByRole('button', { name: 'Click for JS Prompt' }).click();
+	await page.getByRole('button', { name: 'Click for JS Alert' }).click();
 	await page.waitForTimeout(5000);
-	await page.getByRole('button', { name: 'Click for JS Prompt' }).click();
+	await page.getByRole('button', { name: 'Click for JS Alert' }).click();
+	await page.waitForTimeout(5000);
+	await page.getByRole('button', { name: 'Click for JS Alert' }).click();
 	await page.waitForTimeout(5000);
 });
