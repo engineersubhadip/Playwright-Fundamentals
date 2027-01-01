@@ -29,5 +29,5 @@ async function searchusername(page: Page, targetname: string): Promise<void> {
 test('Pagination approach : 1', async ({ page }) => {
 	await page.goto('https://naveenautomationlabs.com/opencart/ui/webtable-pagination.html');
 	await searchusername(page, 'drew1_patel');
-	console.log('This statement');
+	console.log('This statement'); // This will be executed at last
 });
