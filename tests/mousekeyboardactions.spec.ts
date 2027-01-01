@@ -1,4 +1,4 @@
-import { BrowserContext, test, Page } from '@playwright/test';
+import { BrowserContext, test, Page, Locator } from '@playwright/test';
 import { positionMouse } from '../utils/positionMouse';
 
 test('Mouse Action : Right Click', async ({ page }) => {
@@ -16,7 +16,7 @@ test('Mouse Action : Mouse hover', async ({ page }) => {
 	await page.pause();
 });
 
-test('Menu and sub-menu handling', async ({ browser }) => {
+test('Mouse Action : Menu and sub-menu handling', async ({ browser }) => {
 	const context: BrowserContext = await browser.newContext();
 	const page1: Page = await context.newPage();
 	await page1.goto('https://www.spicejet.com/');
@@ -34,10 +34,18 @@ test('Menu and sub-menu handling', async ({ browser }) => {
 	await page1.waitForTimeout(5000);
 });
 
-test('Drag and drop', async ({ page }) => {
+test('Mouse Action : Drag and drop', async ({ page }) => {
 	await page.goto('https://vinothqaacademy.com/mouse-event/');
 	await page.locator('#dragItem').dragTo(page.locator('#dropZone'));
 	const poststatus: string = await page.locator('#dragStatus').innerText();
 	console.log('Post drang and drop status : ', poststatus);
+	await page.waitForTimeout(5000);
+});
+
+test('Keyboard Action : Enter handling', async ({ page }) => {
+	await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/login');
+	const productsearchbar: Locator = page.getByPlaceholder('Search');
+	await productsearchbar.pressSequentially('Macbook', { delay: 100 });
+	await productsearchbar.press('Enter');
 	await page.waitForTimeout(5000);
 });
