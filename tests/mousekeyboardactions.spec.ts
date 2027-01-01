@@ -33,3 +33,11 @@ test('Menu and sub-menu handling', async ({ browser }) => {
 	console.log('Page 1 title at the end : ', page1title);
 	await page1.waitForTimeout(5000);
 });
+
+test('Drag and drop', async ({ page }) => {
+	await page.goto('https://vinothqaacademy.com/mouse-event/');
+	await page.locator('#dragItem').dragTo(page.locator('#dropZone'));
+	const poststatus: string = await page.locator('#dragStatus').innerText();
+	console.log('Post drang and drop status : ', poststatus);
+	await page.waitForTimeout(5000);
+});
