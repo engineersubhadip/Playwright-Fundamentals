@@ -62,3 +62,36 @@ test('Keyboard Action : Tab handle', async ({ page }) => {
 	await productsearchbar.press('Enter');
 	await page.waitForTimeout(5000);
 });
+
+test('Keyboard Action : TAB Sequence with the registration form : Only allowed to use TAB for the first field', async ({ page }) => {
+	await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/register');
+	const firstnamelocator: Locator = page.getByPlaceholder('First Name');
+	await firstnamelocator.pressSequentially('Samprti', { delay: 50 });
+	await firstnamelocator.press('Tab');
+
+	await page.keyboard.type('Waghmare');
+	await page.keyboard.press('Tab');
+
+	await page.keyboard.type('swgh@abc.com');
+	await page.keyboard.press('Tab');
+
+	await page.keyboard.type('2223334445');
+	await page.keyboard.press('Tab');
+
+	await page.keyboard.type('test123');
+	await page.keyboard.press('Tab');
+
+	await page.keyboard.type('test123');
+	await page.keyboard.press('Tab');
+
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Tab');
+
+	await page.keyboard.press('Space');
+
+	await page.keyboard.press('Tab');
+
+	await page.keyboard.press('Enter');
+
+	await page.pause();
+});
