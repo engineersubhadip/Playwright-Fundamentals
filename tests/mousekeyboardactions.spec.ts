@@ -49,3 +49,16 @@ test('Keyboard Action : Enter handling', async ({ page }) => {
 	await productsearchbar.press('Enter');
 	await page.waitForTimeout(5000);
 });
+
+test('Keyboard Action : Tab handle', async ({ page }) => {
+	await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/login');
+	const productsearchbar: Locator = page.getByPlaceholder('Search');
+	// Enter something to search for
+	await productsearchbar.pressSequentially('Macbook');
+	// Press the TAB
+	await productsearchbar.press('Tab'); // This will move focus to the magnifying glass
+	await page.waitForTimeout(2000);
+	// Press the ENTER
+	await productsearchbar.press('Enter');
+	await page.waitForTimeout(5000);
+});
