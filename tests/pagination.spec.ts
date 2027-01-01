@@ -1,7 +1,10 @@
 import { test, Page, Locator } from '@playwright/test';
 
 async function searchusername(page: Page, targetname: string): Promise<void> {
-	const locatorstatus: number = await page.locator('#dataTable > tbody > tr').filter({ hasText: `${targetname}` }).count();
+	const locatorstatus: number = await page
+		.locator('#dataTable > tbody > tr')
+		.filter({ hasText: `${targetname}` })
+		.count();
 	if (locatorstatus) {
 		console.log('Target found !');
 		return;
@@ -26,5 +29,5 @@ async function searchusername(page: Page, targetname: string): Promise<void> {
 test('Pagination approach : 1', async ({ page }) => {
 	await page.goto('https://naveenautomationlabs.com/opencart/ui/webtable-pagination.html');
 	await searchusername(page, 'drew1_patel');
-	console.log('This statement')
+	console.log('This statement');
 });
