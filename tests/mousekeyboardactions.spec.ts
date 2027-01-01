@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { BrowserContext, test, Page } from '@playwright/test';
 import { positionMouse } from '../utils/positionMouse';
 
 test('Mouse Action : Right Click', async ({ page }) => {
@@ -14,4 +14,22 @@ test('Mouse Action : Mouse hover', async ({ page }) => {
 	await positionMouse(page, page.locator('#tooltipTarget'));
 	await page.locator('#tooltipTarget').hover();
 	await page.pause();
+});
+
+test('Menu and sub-menu handling', async ({ browser }) => {
+	const context: BrowserContext = await browser.newContext();
+	const page1: Page = await context.newPage();
+	await page1.goto('https://www.spicejet.com/');
+	const page1title: string = await page1.title();
+	console.log('Page 1 title at the beginning : ', page1title);
+	await page1.locator('.i-pad-header-overlaped > div').filter({ hasText: 'Travel Policies' }).hover();
+	const [page2] = await Promise.all([context.waitForEvent('page'), page1.locator("a[href*='PassengerRights']").click()]);
+	await page2.waitForLoadState();
+	await page2.bringToFront();
+	const page2title: string = await page2.title();
+	console.log('Page 2 title : ', page2title);
+	await page2.close();
+	await page1.bringToFront();
+	console.log('Page 1 title at the end : ', page1title);
+	await page1.waitForTimeout(5000);
 });
