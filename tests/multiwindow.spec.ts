@@ -1,5 +1,12 @@
 import { test, Page, BrowserContext, Locator } from '@playwright/test';
 
+/*
+Concept :-
+1. Promise.all([P1, P2]) -> This will fire 2 promises parallely. Initially both the promises are in Pending state.
+2. Once, we click the <a> and browser fires the 'page' event, immediately P1 resolves
+3. But the parent parent is still active, meaning we can still do operations on it. Meaning click will resolve(); regardless of whatever happens for child page.
+*/
+
 test('Multi tab [2] : Intro', async ({ browser }) => {
 	const context: BrowserContext = await browser.newContext();
 	const page1: Page = await context.newPage();
