@@ -57,3 +57,34 @@ test('Multi tab [n]', async ({ browser }) => {
 	console.log('Parent page title in the very end : ', await parentPage.title());
 	await parentPage.waitForTimeout(5000);
 });
+
+test('Multi Tab [n] : Best Approach', async ({ browser }) => {
+	const context: BrowserContext = await browser.newContext();
+	const parentpage: Page = await context.newPage();
+	await parentpage.goto('https://orangehrm.com/');
+	const targetlinks = [parentpage.getByRole('link', { name: 'About Us' }), parentpage.getByRole('link', { name: 'Press Releases' }), parentpage.getByRole('link', { name: 'News Articles' }), parentpage.getByRole('link', { name: 'CS & Support' })];
+
+	console.log('Before doing anything parent page title : ', await parentpage.title());
+
+	// Step1 : Click each link, and capture its page ref
+	const childpagecontext: Page[] = [];
+	for (let currentLink of targetlinks) {
+		const [childpage] = await Promise.all([context.waitForEvent('page'), currentLink.click()]);
+		childpagecontext.push(childpage);
+	}
+
+	// Step2 : Iterate on each child page ref -> Bring them to focus -> Print its title and close it
+	for (let runningpagecontext of childpagecontext) {
+		await runningpagecontext.waitForLoadState();
+		await runningpagecontext.bringToFront();
+		const runningpagetitle: string = await runningpagecontext.title();
+		console.log('Running page title : ', runningpagetitle);
+		await runningpagecontext.waitForTimeout(2000);
+		await runningpagecontext.close();
+	}
+	// Step3 : At this point all child tabs are now closed
+	// Lets now bring parent page to front and print its title
+	await parentpage.bringToFront();
+	console.log('Finally parent page title : ', await parentpage.title());
+	await parentpage.waitForTimeout(5000);
+});
